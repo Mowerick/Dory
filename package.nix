@@ -25,7 +25,7 @@ buildNpmPackage {
     ];
   };
 
-  npmDepsHash = "sha256-RzXhEQRZQdCoBjqctUJCPIVEiSrY5lQzLK96A9N/owQ=";
+  npmDepsHash = "sha256-XJVHG/iXBvl46XJjlT9AtmOM7fkAmQM/2ph7snX0rFg=";
 
   nativeBuildInputs = [ glib ];
 
