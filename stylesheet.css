@@ -25,3 +25,11 @@
   border-radius: 12px;
   text-align: left;
 }
+
+.popup-submenu-menu-item:focus,
+.popup-submenu-menu-item.selected,
+.popup-submenu-menu-item:open:focus,
+.popup-submenu-menu-item:open.selected,
+.popup-submenu-menu-item:open:hover {
+  background-color: rgba(127, 127, 127, 0.22);
+}

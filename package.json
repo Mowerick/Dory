@@ -14,7 +14,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@girs/gjs": "^5.5.0",
-    "@girs/gnome-shell": "^50.0.4",
+    "@girs/gnome-shell": "^51.0.1",
     "eslint": "^9.39.5",
     "prettier": "^3.9.10",
     "typescript": "^5.9.3",

@@ -26,14 +26,44 @@ export class SectionAccordion {
     tooltip: Tooltip,
   ): PopupMenu.PopupSubMenuMenuItem {
     const submenu = new PopupMenu.PopupSubMenuMenuItem(section.title, true);
+
     if (submenu.icon) submenu.icon.icon_name = section.icon;
     submenu.menu.actor.add_style_class_name("dory-section");
 
-    // Route clicks and Left/Right through show/hide so only one section is open.
     submenu._setOpenState = (open) => {
       if (open) this.show(submenu);
       else this.hide(submenu);
     };
+
+    submenu.menu.connect("open-state-changed", (_menu, isOpen: boolean) => {
+      if (isOpen) this.open = submenu;
+      else if (this.open === submenu) this.open = null;
+    });
+
+    submenu.connect("key-press-event", (_actor, event: Clutter.Event) => {
+      if (event.get_key_symbol() === Clutter.KEY_Left && submenu.menu.isOpen) {
+        this.hide(submenu);
+        return Clutter.EVENT_STOP;
+      }
+      return Clutter.EVENT_PROPAGATE;
+    });
+
+    // Scroll outer menu into view when arrow-key focus lands on the section header.
+    submenu.connect("key-focus-in", () => {
+      const event = Clutter.get_current_event() as Clutter.Event | null;
+      if (event?.type() === Clutter.EventType.KEY_PRESS) {
+        let parent: Clutter.Actor | null = submenu.get_parent();
+        while (parent && !(parent instanceof St.ScrollView)) {
+          parent = parent.get_parent();
+        }
+        if (parent) {
+          ensureActorVisibleInScrollView(
+            parent as St.ScrollView<Clutter.Actor>,
+            submenu,
+          );
+        }
+      }
+    });
 
     for (const shortcut of section.items) {
       const row = buildRow(shortcut, tooltip);
